@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Rakshitha Sathish — Aptitude & Soft Skills Trainer | Placement Specialist with 3+ years empowering 1500+ students across South India."/>
+<meta name="keywords" content="Aptitude Trainer, Soft Skills, Placement Specialist, Karnataka, QSpiders, Interview Coach"/>
+<meta property="og:title" content="Rakshitha Sathish | Aptitude & Soft Skills Trainer"/>
+<meta property="og:description" content="Transforming potential into placement success — one student at a time."/>
+<title>Rakshitha Sathish | Aptitude & Soft Skills Trainer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ── DESIGN TOKENS ── */
+:root {
+  --violet: #6C63FF;
+  --violet-light: #8B84FF;
+  --violet-dim: rgba(108,99,255,0.15);
+  --coral: #FF6F61;
+  --mint: #00C853;
+  --amber: #FFB74D;
+  --sky: #00B4D8;
+
+  --bg: #0A0F1E;
+  --bg2: #0F1628;
+  --bg3: #141D35;
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --text: #E8E6F0;
+  --text-muted: #8A8BA8;
+  --text-dim: #5C5E78;
+  --card: rgba(20,29,53,0.9);
+  --nav-bg: rgba(10,15,30,0.85);
+
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --shadow-violet: 0 8px 32px rgba(108,99,255,0.25);
+  --radius: 16px;
+  --radius-sm: 8px;
+  --transition: 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="light"] {
+  --bg: #F7F4EF;
+  --bg2: #EDE9E2;
+  --bg3: #E4DFD6;
+  --glass: rgba(255,255,255,0.6);
+  --glass-border: rgba(0,0,0,0.08);
+  --text: #1A1628;
+  --text-muted: #5C5470;
+  --text-dim: #9A95AC;
+  --card: rgba(247,244,239,0.95);
+  --nav-bg: rgba(247,244,239,0.88);
+  --shadow: 0 8px 32px rgba(0,0,0,0.12);
+}
+
+/* ── RESET & BASE ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:background var(--transition),color var(--transition);
+  overflow-x:hidden;
+  line-height:1.7;
+}
+::selection{background:var(--violet);color:#fff}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--violet);border-radius:4px}
+
+/* ── PARTICLES CANVAS ── */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.5}
+
+/* ── LOADER ── */
+#loader{
+  position:fixed;inset:0;background:var(--bg);z-index:9999;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;
+  transition:opacity 0.6s ease,visibility 0.6s ease;
+}
+#loader.hidden{opacity:0;visibility:hidden}
+.loader-logo{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:700;color:var(--violet);
+  letter-spacing:2px;
+}
+.loader-bar{width:200px;height:3px;background:var(--glass-border);border-radius:4px;overflow:hidden}
+.loader-fill{height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--coral));border-radius:4px;animation:loadFill 1.6s ease forwards}
+@keyframes loadFill{to{width:100%}}
+
+/* ── CUSTOM CURSOR ── */
+.cursor,.cursor-follower{
+  position:fixed;border-radius:50%;pointer-events:none;z-index:9998;transition:transform 0.1s ease;
+}
+.cursor{width:10px;height:10px;background:var(--violet);margin:-5px 0 0 -5px;transition:transform 0.15s ease,background 0.2s ease}
+.cursor-follower{width:32px;height:32px;border:2px solid rgba(108,99,255,0.5);margin:-16px 0 0 -16px;transition:transform 0.35s ease}
+body:hover .cursor,body:hover .cursor-follower{opacity:1}
+@media(max-width:768px){.cursor,.cursor-follower{display:none}}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:var(--nav-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--glass-border);
+  padding:0 5%;height:64px;display:flex;align-items:center;justify-content:space-between;
+  transition:all var(--transition);
+}
+.nav-logo{
+  font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;
+  background:linear-gradient(135deg,var(--violet),var(--coral));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:1px;
+}
+.nav-links{display:flex;gap:28px;align-items:center;list-style:none}
+.nav-links a{
+  font-size:.82rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--text-muted);transition:color 0.2s ease;position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;
+  background:var(--violet);transition:width 0.3s ease;border-radius:2px;
+}
+.nav-links a:hover{color:var(--violet)}
+.nav-links a:hover::after{width:100%}
+.nav-right{display:flex;gap:12px;align-items:center}
+.theme-btn{
+  width:42px;height:24px;border-radius:12px;
+  background:var(--glass);border:1px solid var(--glass-border);
+  cursor:pointer;position:relative;transition:background 0.3s ease;
+  flex-shrink:0;
+}
+.theme-btn::after{
+  content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;
+  border-radius:50%;background:var(--violet);transition:transform 0.3s ease;
+}
+[data-theme="light"] .theme-btn::after{transform:translateX(18px);background:var(--amber)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:all 0.3s ease}
+.mobile-nav{
+  display:none;position:fixed;top:64px;left:0;right:0;background:var(--nav-bg);
+  backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);
+  padding:20px 5%;flex-direction:column;gap:16px;z-index:999;
+}
+.mobile-nav a{font-size:.9rem;color:var(--text-muted);font-weight:500}
+.mobile-nav.open{display:flex}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:100px 5% 60px;position:relative;overflow:hidden;
+}
+.hero-bg-gradient{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 60% 30%,rgba(108,99,255,0.12) 0%,transparent 70%),
+             radial-gradient(ellipse 50% 50% at 20% 70%,rgba(255,111,97,0.07) 0%,transparent 60%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1200px;margin:0 auto;width:100%;position:relative;z-index:1}
+.hero-eyebrow{
+  font-family:'Fira Code',monospace;font-size:.8rem;color:var(--violet);
+  letter-spacing:.15em;text-transform:uppercase;margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--violet)}
+.hero-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.4rem,5vw,3.8rem);font-weight:900;line-height:1.1;
+  margin-bottom:16px;letter-spacing:-1px;
+}
+.hero-name span{
+  background:linear-gradient(135deg,var(--violet),var(--coral));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-role{
+  font-size:clamp(.95rem,1.8vw,1.15rem);color:var(--text-muted);
+  margin-bottom:28px;min-height:52px;
+}
+.typed-cursor{display:inline-block;width:2px;height:1.1em;background:var(--violet);animation:blink 0.9s step-end infinite;vertical-align:text-bottom;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+.hero-desc{
+  font-size:.95rem;color:var(--text-muted);line-height:1.8;
+  max-width:480px;margin-bottom:36px;
+  border-left:3px solid var(--violet);padding-left:16px;
+}
+.hero-stats{display:flex;gap:28px;margin-bottom:36px;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--violet);line-height:1}
+.stat-label{font-size:.72rem;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 28px;border-radius:50px;
+  background:linear-gradient(135deg,var(--violet),#8B5CF6);
+  color:#fff;font-weight:600;font-size:.88rem;letter-spacing:.04em;
+  border:none;cursor:pointer;transition:all 0.3s ease;
+  box-shadow:0 4px 20px rgba(108,99,255,0.35);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(108,99,255,0.5)}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 28px;border-radius:50px;
+  background:transparent;color:var(--text);font-weight:600;font-size:.88rem;
+  border:1.5px solid var(--glass-border);cursor:pointer;transition:all 0.3s ease;
+}
+.btn-secondary:hover{border-color:var(--violet);color:var(--violet);transform:translateY(-2px)}
+
+/* Hero visual */
+.hero-visual{display:flex;justify-content:center;align-items:center;position:relative}
+.hero-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:24px;padding:40px;backdrop-filter:blur(20px);
+  position:relative;width:100%;max-width:380px;
+  box-shadow:var(--shadow);
+}
+.hero-card::before{
+  content:'';position:absolute;inset:-1px;border-radius:25px;
+  background:linear-gradient(135deg,rgba(108,99,255,0.3),transparent,rgba(255,111,97,0.2));
+  z-index:-1;
+}
+.profile-avatar{
+  width:100px;height:100px;border-radius:50%;margin:0 auto 20px;
+  background:linear-gradient(135deg,var(--violet),var(--coral));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:#fff;
+  position:relative;
+}
+.avatar-ring{
+  position:absolute;inset:-6px;border-radius:50%;
+  border:2px dashed rgba(108,99,255,0.4);animation:spin 12s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.profile-name{text-align:center;font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:4px}
+.profile-role{text-align:center;font-size:.78rem;color:var(--violet);letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
+.profile-tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:20px}
+.tag{
+  font-size:.7rem;padding:4px 12px;border-radius:20px;font-weight:500;
+  background:var(--glass);border:1px solid var(--glass-border);color:var(--text-muted);
+}
+.tag.violet{background:var(--violet-dim);border-color:rgba(108,99,255,0.3);color:var(--violet-light)}
+.tag.coral{background:rgba(255,111,97,0.12);border-color:rgba(255,111,97,0.25);color:var(--coral)}
+.tag.mint{background:rgba(0,200,83,0.1);border-color:rgba(0,200,83,0.25);color:var(--mint)}
+.profile-mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mini-stat{
+  text-align:center;background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:12px;padding:12px 8px;
+}
+.mini-stat-val{font-size:1.1rem;font-weight:700;color:var(--violet)}
+.mini-stat-key{font-size:.65rem;color:var(--text-dim);margin-top:2px}
+
+/* Floating badges */
+.float-badge{
+  position:absolute;background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:12px;padding:10px 14px;backdrop-filter:blur(12px);
+  display:flex;align-items:center;gap:8px;font-size:.75rem;font-weight:600;
+  white-space:nowrap;animation:floatBadge 3s ease-in-out infinite;
+}
+.float-badge-1{top:-20px;right:-20px;animation-delay:0s}
+.float-badge-2{bottom:-20px;left:-30px;animation-delay:1.5s}
+.float-badge .badge-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+@keyframes floatBadge{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ── SECTIONS ── */
+section{padding:90px 5%;position:relative;z-index:1}
+.section-label{
+  font-family:'Fira Code',monospace;font-size:.72rem;color:var(--violet);
+  letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--glass-border),transparent)}
+.section-title{
+  font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);
+  font-weight:700;line-height:1.2;margin-bottom:16px;
+}
+.section-title em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--violet),var(--coral));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.section-desc{font-size:.95rem;color:var(--text-muted);max-width:560px;line-height:1.8}
+.section-header{margin-bottom:56px}
+.max-container{max-width:1200px;margin:0 auto}
+
+/* ── ABOUT ── */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about-content p{color:var(--text-muted);line-height:1.9;margin-bottom:16px;font-size:.95rem}
+.quote-block{
+  margin:28px 0;padding:20px 24px;
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-left:3px solid var(--violet);border-radius:0 12px 12px 0;
+  font-family:'Playfair Display',serif;font-style:italic;color:var(--text);font-size:1rem;
+}
+.what-drives{margin-top:28px}
+.what-drives h4{font-size:.82rem;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+.drive-item{
+  display:flex;align-items:flex-start;gap:14px;margin-bottom:14px;
+  padding:14px 18px;background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:12px;transition:all 0.2s ease;
+}
+.drive-item:hover{border-color:var(--violet-dim);transform:translateX(4px)}
+.drive-icon{font-size:1.2rem;flex-shrink:0;margin-top:1px}
+.drive-text{font-size:.88rem;color:var(--text-muted);line-height:1.6}
+.about-aside{display:flex;flex-direction:column;gap:20px}
+.info-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:var(--radius);padding:24px;
+}
+.info-card h4{font-size:.78rem;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+.info-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px;font-size:.88rem}
+.info-label{color:var(--text-dim);flex-shrink:0;width:90px}
+.info-val{color:var(--text);font-weight:500}
+.info-val a{color:var(--violet)}
+.focus-item{
+  display:flex;gap:12px;align-items:center;margin-bottom:10px;
+  padding:10px 14px;background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;font-size:.82rem;
+}
+.focus-code{font-family:'Fira Code',monospace;color:var(--mint);font-size:.75rem;flex-shrink:0}
+.focus-text{color:var(--text-muted)}
+
+/* ── SKILLS ── */
+#skills{background:var(--bg)}
+.skills-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
+.skill-category{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:var(--radius);padding:28px;transition:all 0.3s ease;
+}
+.skill-category:hover{border-color:var(--violet-dim);box-shadow:var(--shadow-violet)}
+.skill-cat-header{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.cat-icon{
+  width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;
+}
+.cat-title{font-size:.95rem;font-weight:600}
+.cat-sub{font-size:.72rem;color:var(--text-dim);margin-top:2px}
+.skill-item{margin-bottom:16px}
+.skill-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.skill-name{font-size:.82rem;font-weight:500}
+.skill-level{font-family:'Fira Code',monospace;font-size:.7rem;color:var(--text-dim)}
+.skill-bar{height:6px;background:var(--glass-border);border-radius:4px;overflow:hidden}
+.skill-fill{height:100%;border-radius:4px;width:0;transition:width 1.2s cubic-bezier(0.4,0,0.2,1)}
+
+/* Company badges */
+.company-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:8px}
+.company-badge{
+  padding:10px 14px;background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:10px;text-align:center;font-size:.78rem;font-weight:600;
+  transition:all 0.2s ease;cursor:default;
+}
+.company-badge:hover{border-color:var(--coral);color:var(--coral);transform:translateY(-2px)}
+
+/* ── EXPERIENCE ── */
+#experience{background:var(--bg2)}
+.timeline{position:relative;padding-left:32px}
+.timeline::before{
+  content:'';position:absolute;left:10px;top:0;bottom:0;
+  width:2px;background:linear-gradient(180deg,var(--violet),var(--coral),transparent);
+}
+.timeline-item{position:relative;margin-bottom:48px}
+.timeline-dot{
+  position:absolute;left:-36px;top:8px;width:22px;height:22px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--violet);
+  display:flex;align-items:center;justify-content:center;
+}
+.timeline-dot-inner{width:8px;height:8px;border-radius:50%;background:var(--violet)}
+.timeline-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:var(--radius);padding:28px;transition:all 0.3s ease;
+}
+.timeline-card:hover{border-color:var(--violet-dim);box-shadow:var(--shadow-violet)}
+.timeline-meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.timeline-period{
+  font-family:'Fira Code',monospace;font-size:.72rem;
+  color:var(--violet);background:var(--violet-dim);
+  padding:3px 10px;border-radius:20px;
+}
+.timeline-current{
+  font-size:.68rem;color:var(--mint);background:rgba(0,200,83,0.1);
+  border:1px solid rgba(0,200,83,0.3);padding:2px 8px;border-radius:20px;font-weight:600;
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.timeline-role{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;margin-bottom:4px}
+.timeline-company{font-size:.88rem;color:var(--coral);font-weight:500;margin-bottom:4px}
+.timeline-location{font-size:.78rem;color:var(--text-dim);margin-bottom:18px}
+.timeline-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.timeline-list li{
+  display:flex;gap:10px;font-size:.88rem;color:var(--text-muted);line-height:1.6;
+}
+.timeline-list li::before{content:'→';color:var(--violet);flex-shrink:0;margin-top:2px;font-size:.75rem}
+
+/* ── PROJECTS ── */
+#projects{background:var(--bg)}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.project-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:var(--radius);overflow:hidden;transition:all 0.35s ease;
+  display:flex;flex-direction:column;
+}
+.project-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-violet);border-color:var(--violet-dim)}
+.project-header{
+  padding:32px 28px 24px;position:relative;overflow:hidden;
+}
+.project-header::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:140px;height:140px;border-radius:50%;
+  opacity:.12;transition:all 0.4s ease;
+}
+.project-card:nth-child(1) .project-header::before{background:var(--violet)}
+.project-card:nth-child(2) .project-header::before{background:var(--coral)}
+.project-card:nth-child(3) .project-header::before{background:var(--mint)}
+.project-card:nth-child(4) .project-header::before{background:var(--amber)}
+.project-card:hover .project-header::before{transform:scale(1.4)}
+.project-icon{font-size:2rem;margin-bottom:14px}
+.project-impact{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.7rem;font-weight:700;color:var(--mint);
+  background:rgba(0,200,83,0.1);border:1px solid rgba(0,200,83,0.25);
+  padding:3px 10px;border-radius:20px;margin-bottom:12px;
+}
+.project-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;margin-bottom:10px}
+.project-desc{font-size:.85rem;color:var(--text-muted);line-height:1.7;margin-bottom:18px}
+.project-tech{display:flex;flex-wrap:wrap;gap:6px;padding:0 28px;margin-bottom:18px}
+.project-tag{
+  font-family:'Fira Code',monospace;font-size:.66rem;padding:3px 10px;
+  border-radius:20px;background:var(--glass);border:1px solid var(--glass-border);color:var(--text-dim);
+}
+.project-footer{padding:18px 28px 28px;border-top:1px solid var(--glass-border);margin-top:auto}
+.project-features{list-style:none;display:flex;flex-direction:column;gap:6px}
+.project-features li{font-size:.78rem;color:var(--text-muted);display:flex;gap:8px;align-items:flex-start}
+.project-features li::before{content:'✦';color:var(--amber);font-size:.6rem;margin-top:3px;flex-shrink:0}
+
+/* ── ACHIEVEMENTS ── */
+#achievements{background:var(--bg2)}
+.achievements-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.achievement-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:var(--radius);padding:28px;text-align:center;
+  transition:all 0.3s ease;
+}
+.achievement-card:hover{transform:translateY(-4px);border-color:var(--violet-dim)}
+.ach-icon{font-size:2rem;margin-bottom:14px}
+.ach-val{
+  font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;
+  background:linear-gradient(135deg,var(--violet),var(--coral));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;margin-bottom:6px;
+}
+.ach-label{font-size:.78rem;color:var(--text-muted);font-weight:500;line-height:1.4}
+
+/* ── EDUCATION ── */
+#education{background:var(--bg)}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.edu-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:var(--radius);padding:28px;transition:all 0.3s ease;
+}
+.edu-card:hover{border-color:var(--violet-dim);transform:translateY(-3px)}
+.edu-badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:600;
+  padding:4px 12px;border-radius:20px;margin-bottom:14px;
+}
+.edu-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:6px}
+.edu-institution{font-size:.88rem;color:var(--violet);font-weight:500;margin-bottom:4px}
+.edu-year{font-family:'Fira Code',monospace;font-size:.72rem;color:var(--text-dim)}
+
+/* ── TESTIMONIALS ── */
+#highlights{background:var(--bg2)}
+.highlights-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.highlight-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:var(--radius);padding:28px;transition:all 0.3s ease;
+  position:relative;
+}
+.highlight-card:hover{border-color:var(--violet-dim);transform:translateY(-3px)}
+.highlight-card::before{
+  content:'"';font-family:'Playfair Display',serif;font-size:5rem;line-height:1;
+  color:var(--violet);opacity:.15;position:absolute;top:10px;left:20px;
+}
+.highlight-text{font-size:.9rem;color:var(--text-muted);line-height:1.8;margin-bottom:20px;position:relative;z-index:1}
+.highlight-author{display:flex;align-items:center;gap:12px}
+.author-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),var(--coral));
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;color:#fff;flex-shrink:0;
+}
+.author-name{font-size:.85rem;font-weight:600}
+.author-role{font-size:.72rem;color:var(--text-dim)}
+
+/* ── CONTACT ── */
+#contact{background:var(--bg)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:20px}
+.contact-item{
+  display:flex;gap:16px;align-items:flex-start;
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:var(--radius);padding:20px;transition:all 0.2s ease;
+}
+.contact-item:hover{border-color:var(--violet-dim);transform:translateX(4px)}
+.contact-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+  background:var(--violet-dim);flex-shrink:0;
+}
+.contact-detail h4{font-size:.82rem;color:var(--text-dim);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.contact-detail a,
+.contact-detail span{font-size:.95rem;color:var(--text);font-weight:500}
+.contact-detail a:hover{color:var(--violet)}
+.contact-form{display:flex;flex-direction:column;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-label{font-size:.78rem;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.form-input,.form-textarea{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:10px;padding:12px 16px;color:var(--text);font-family:'Inter',sans-serif;font-size:.9rem;
+  outline:none;transition:border-color 0.2s ease;resize:none;
+}
+.form-input:focus,.form-textarea:focus{border-color:var(--violet)}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--text-dim)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-success{
+  display:none;text-align:center;padding:20px;
+  background:rgba(0,200,83,0.1);border:1px solid rgba(0,200,83,0.3);
+  border-radius:12px;color:var(--mint);font-size:.9rem;font-weight:500;
+}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--bg2);border-top:1px solid var(--glass-border);
+  padding:48px 5% 32px;
+}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:48px;max-width:1200px;margin:0 auto;margin-bottom:40px}
+.footer-brand .nav-logo{font-size:1.5rem;display:block;margin-bottom:12px}
+.footer-brand p{font-size:.85rem;color:var(--text-muted);line-height:1.7;max-width:280px}
+.footer-col h4{font-size:.78rem;color:var(--text-dim);letter-spacing:.1em;text-transform:uppercase;margin-bottom:16px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:.88rem;color:var(--text-muted);transition:color 0.2s ease}
+.footer-links a:hover{color:var(--violet)}
+.footer-bottom{
+  max-width:1200px;margin:0 auto;
+  border-top:1px solid var(--glass-border);padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:gap;
+  font-size:.78rem;color:var(--text-dim);
+}
+.social-row{display:flex;gap:10px}
+.social-btn{
+  width:36px;height:36px;border-radius:50%;background:var(--glass);
+  border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;transition:all 0.2s ease;cursor:pointer;
+}
+.social-btn:hover{border-color:var(--violet);background:var(--violet-dim);transform:translateY(-2px)}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* ── BACK TO TOP ── */
+#btt{
+  position:fixed;bottom:28px;right:28px;z-index:100;
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),var(--coral));
+  border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;color:#fff;box-shadow:0 4px 16px rgba(108,99,255,0.4);
+  opacity:0;transition:all 0.3s ease;transform:translateY(10px);
+}
+#btt.visible{opacity:1;transform:translateY(0)}
+#btt:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(108,99,255,0.5)}
+
+/* ── DIVIDER ── */
+.section-divider{
+  width:60px;height:3px;
+  background:linear-gradient(90deg,var(--violet),var(--coral));
+  border-radius:4px;margin:16px 0 0;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;text-align:center}
+  .hero-visual{margin:0 auto}
+  .hero-eyebrow,.section-label{justify-content:center}
+  .hero-desc{margin:0 auto 36px;text-align:left}
+  .hero-stats{justify-content:center}
+  .hero-cta{justify-content:center}
+  .about-grid,.contact-grid,.footer-grid{grid-template-columns:1fr}
+  .float-badge-1,.float-badge-2{display:none}
+}
+@media(max-width:768px){
+  nav .nav-links{display:none}
+  .hamburger{display:flex}
+  section{padding:70px 5%}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{gap:32px}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center}
+}
+@media(max-width:480px){
+  .hero-stats{gap:20px}
+  .stat-num{font-size:1.5rem}
+  .achievements-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ── SMOOTH SCROLL MARGIN ── */
+section[id]{scroll-margin-top:80px}
+
+/* ── PROGRESS RING ── */
+.progress-ring{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--glass-border);stroke-width:6}
+.ring-fill{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:220;stroke-dashoffset:220;transition:stroke-dashoffset 1.4s cubic-bezier(0.4,0,0.2,1)}
+
+/* ── GRADIENT TEXT UTILITY ── */
+.grad-text{background:linear-gradient(135deg,var(--violet),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── CERTIFICATIONS ── */
+#certifications{background:var(--bg2)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.cert-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:var(--radius);padding:22px;display:flex;gap:16px;align-items:flex-start;
+  transition:all 0.3s ease;
+}
+.cert-card:hover{border-color:var(--sky);transform:translateY(-3px)}
+.cert-icon{
+  width:44px;height:44px;border-radius:12px;background:rgba(0,180,216,0.12);
+  border:1px solid rgba(0,180,216,0.25);display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+}
+.cert-title{font-size:.9rem;font-weight:600;margin-bottom:4px}
+.cert-issuer{font-size:.75rem;color:var(--sky)}
+.cert-type{font-size:.68rem;color:var(--text-dim);margin-top:4px}
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">RS</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- BACK TO TOP -->
+<button id="btt" aria-label="Back to top">↑</button>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <div class="nav-logo">Rakshitha Sathish</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Initiatives</a></li>
+    <li><a href="#achievements">Impact</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-btn" id="themeToggle" aria-label="Toggle theme"></button>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Initiatives</a>
+  <a href="#achievements">Impact</a>
+  <a href="#education">Education</a>
+  <a href="#certifications">Certifications</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section id="hero">
+  <div class="hero-bg-gradient"></div>
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal">Hello, I'm</div>
+      <h1 class="hero-name reveal">Rakshitha <span>Sathish</span></h1>
+      <p class="hero-role reveal">
+        <span id="typedText"></span><span class="typed-cursor"></span>
+      </p>
+      <p class="hero-desc reveal">
+        Transforming potential into placement success — one student at a time. M.Sc. Mathematics | 3+ years empowering students across South India to crack their dream placements.
+      </p>
+      <div class="hero-stats reveal">
+        <div class="stat-item">
+          <div class="stat-num" data-target="1500">0</div>
+          <div class="stat-label">Students Trained</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="20">0</div>
+          <div class="stat-label">Institutions</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="35">0</div>
+          <div class="stat-label">% Placement Boost</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num" data-target="93">0</div>
+          <div class="stat-label">% Positive Feedback</div>
+        </div>
+      </div>
+      <div class="hero-cta reveal">
+        <a href="#contact" class="btn-primary">✉ Let's Connect</a>
+        <a href="#experience" class="btn-secondary">📋 View Experience</a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal-right">
+      <div style="position:relative;display:inline-block">
+        <div class="hero-card">
+          <div class="profile-avatar">
+            RS
+            <div class="avatar-ring"></div>
+          </div>
+          <div class="profile-name">Rakshitha Sathish</div>
+          <div class="profile-role">Aptitude & Soft Skills Trainer</div>
+          <div class="profile-tags">
+            <span class="tag violet">M.Sc. Mathematics</span>
+            <span class="tag coral">Placement Specialist</span>
+            <span class="tag mint">Active ● QSpiders</span>
+          </div>
+          <div class="profile-mini-stats">
+            <div class="mini-stat">
+              <div class="mini-stat-val">1500+</div>
+              <div class="mini-stat-key">Students</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-val">20+</div>
+              <div class="mini-stat-key">Colleges</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-val">3+</div>
+              <div class="mini-stat-key">Yrs Exp</div>
+            </div>
+          </div>
+        </div>
+        <div class="float-badge float-badge-1">
+          <span class="badge-dot" style="background:var(--mint)"></span>
+          <span>Available for Engagements</span>
+        </div>
+        <div class="float-badge float-badge-2">
+          <span>🏆</span>
+          <span>93% Positive Feedback</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about">
+  <div class="max-container">
+    <div class="section-header reveal">
+      <div class="section-label">Who I Am</div>
+      <h2 class="section-title">Educator. Mentor. <em>Placement Architect.</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-content reveal-left">
+        <p>I am a passionate and results-driven Aptitude & Soft Skills Trainer with over 3 years of hands-on experience empowering engineering and management students across <strong>Karnataka and Tamil Nadu</strong> to crack competitive placement drives at India's leading IT companies.</p>
+        <p>My core strength lies in demystifying complex quantitative and reasoning problems through structured, student-friendly methodologies — blending cognitive science with practical test-taking strategies to produce measurable, consistent results.</p>
+        <div class="quote-block">"Teaching is not about answering questions but about raising possibilities."</div>
+        <div class="what-drives">
+          <h4>What Drives Me</h4>
+          <div class="drive-item">
+            <div class="drive-icon">🧠</div>
+            <div class="drive-text">Simplifying the seemingly complex — making every student believe they <em>can</em></div>
+          </div>
+          <div class="drive-item">
+            <div class="drive-icon">📈</div>
+            <div class="drive-text">Designing data-backed, company-specific training that moves the needle on selection rates</div>
+          </div>
+          <div class="drive-item">
+            <div class="drive-icon">🤝</div>
+            <div class="drive-text">Building placement-ready, confident communicators — not just test passers</div>
+          </div>
+          <div class="drive-item">
+            <div class="drive-icon">🔁</div>
+            <div class="drive-text">Continuously evolving content and pedagogy to match live recruitment patterns</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-aside reveal-right">
+        <div class="info-card">
+          <h4>Quick Info</h4>
+          <div class="info-row"><div class="info-label">Location</div><div class="info-val">Karnataka, India</div></div>
+          <div class="info-row"><div class="info-label">Current</div><div class="info-val">QSpiders, Mysore</div></div>
+          <div class="info-row"><div class="info-label">Education</div><div class="info-val">M.Sc. Mathematics, Univ. of Mysore</div></div>
+          <div class="info-row"><div class="info-label">Email</div><div class="info-val"><a href="mailto:rakshithasathish99@gmail.com">rakshithasathish99@gmail.com</a></div></div>
+          <div class="info-row"><div class="info-label">Phone</div><div class="info-val"><a href="tel:+919141171666">+91 9141171666</a></div></div>
+          <div class="info-row"><div class="info-label">Status</div><div class="info-val" style="color:var(--mint)">● Actively Training</div></div>
+        </div>
+        <div class="info-card">
+          <h4>Current Focus & Goals</h4>
+          <div class="focus-item"><span class="focus-code">→</span><span class="focus-text">Advanced Placement Programs at QSpiders, Mysore</span></div>
+          <div class="focus-item"><span class="focus-code">→</span><span class="focus-text">Psychometric Assessment Design & Behavioral Interviewing</span></div>
+          <div class="focus-item"><span class="focus-code">→</span><span class="focus-text">Building a Digital Aptitude Question Repository</span></div>
+          <div class="focus-item"><span class="focus-code">→</span><span class="focus-text">Train 500+ additional students in 2025</span></div>
+          <div class="focus-item"><span class="focus-code">→</span><span class="focus-text">Publish an Aptitude Workbook</span></div>
+          <div class="focus-item"><span class="focus-code">→</span><span class="focus-text">Exploring AI-assisted adaptive learning for aptitude coaching</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ SKILLS ══════════ -->
+<section id="skills">
+  <div class="max-container">
+    <div class="section-header reveal">
+      <div class="section-label">Competency Stack</div>
+      <h2 class="section-title">Skills &amp; <em>Expertise</em></h2>
+      <div class="section-divider"></div>
+      <p class="section-desc" style="margin-top:12px">Deep mastery across aptitude, reasoning, communication coaching, and training design.</p>
+    </div>
+    <div class="skills-layout">
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-header">
+          <div class="cat-icon" style="background:rgba(108,99,255,0.12);border:1px solid rgba(108,99,255,0.25)">📊</div>
+          <div>
+            <div class="cat-title">Aptitude &amp; Reasoning</div>
+            <div class="cat-sub">Quantitative · Logical · Verbal</div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">Quantitative Aptitude</span><span class="skill-level">Expert</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="96" style="background:linear-gradient(90deg,var(--violet),var(--violet-light))"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">Logical Reasoning</span><span class="skill-level">Expert</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="94" style="background:linear-gradient(90deg,var(--violet),var(--violet-light))"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">Data Interpretation</span><span class="skill-level">Advanced</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="88" style="background:linear-gradient(90deg,var(--violet),var(--violet-light))"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">Verbal Ability</span><span class="skill-level">Proficient</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="82" style="background:linear-gradient(90deg,var(--violet),var(--violet-light))"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">Probability &amp; Statistics</span><span class="skill-level">Advanced</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="90" style="background:linear-gradient(90deg,var(--violet),var(--violet-light))"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-header">
+          <div class="cat-icon" style="background:rgba(255,111,97,0.1);border:1px solid rgba(255,111,97,0.2)">🏢</div>
+          <div>
+            <div class="cat-title">Company-Specific Training</div>
+            <div class="cat-sub">Pattern-aligned prep for top IT firms</div>
+          </div>
+        </div>
+        <div class="company-grid">
+          <div class="company-badge">Infosys InfyTQ</div>
+          <div class="company-badge">Accenture</div>
+          <div class="company-badge">Wipro NLTH</div>
+          <div class="company-badge">TCS NQT</div>
+          <div class="company-badge">Cognizant GenC</div>
+          <div class="company-badge">iGate</div>
+        </div>
+        <div style="margin-top:20px">
+          <div class="skill-item">
+            <div class="skill-row"><span class="skill-name">Pattern Recognition & Analysis</span><span class="skill-level">Expert</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="95" style="background:linear-gradient(90deg,var(--coral),#FF9A8B)"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-row"><span class="skill-name">Mock Test Design</span><span class="skill-level">Expert</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="92" style="background:linear-gradient(90deg,var(--coral),#FF9A8B)"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-header">
+          <div class="cat-icon" style="background:rgba(0,200,83,0.1);border:1px solid rgba(0,200,83,0.2)">🎤</div>
+          <div>
+            <div class="cat-title">Soft Skills &amp; Communication</div>
+            <div class="cat-sub">Interview · GD · Confidence</div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">Interview Coaching</span><span class="skill-level">Expert</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="96" style="background:linear-gradient(90deg,var(--mint),#69F0AE)"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">Group Discussion Facilitation</span><span class="skill-level">Expert</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="94" style="background:linear-gradient(90deg,var(--mint),#69F0AE)"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">Communication Training</span><span class="skill-level">Advanced</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="90" style="background:linear-gradient(90deg,var(--mint),#69F0AE)"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">Resume &amp; LinkedIn Coaching</span><span class="skill-level">Advanced</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="88" style="background:linear-gradient(90deg,var(--mint),#69F0AE)"></div></div>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-header">
+          <div class="cat-icon" style="background:rgba(255,183,77,0.1);border:1px solid rgba(255,183,77,0.2)">🛠️</div>
+          <div>
+            <div class="cat-title">Training Design &amp; Delivery</div>
+            <div class="cat-sub">Curriculum · Pedagogy · Mentoring</div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">Curriculum Design</span><span class="skill-level">Advanced</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="90" style="background:linear-gradient(90deg,var(--amber),#FFD54F)"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">Student Mentoring</span><span class="skill-level">Holistic</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="95" style="background:linear-gradient(90deg,var(--amber),#FFD54F)"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">Memory Technique Workshops</span><span class="skill-level">Facilitator</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="87" style="background:linear-gradient(90deg,var(--amber),#FFD54F)"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-row"><span class="skill-name">Placement Coordination</span><span class="skill-level">Advanced</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="88" style="background:linear-gradient(90deg,var(--amber),#FFD54F)"></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EXPERIENCE ══════════ -->
+<section id="experience">
+  <div class="max-container">
+    <div class="section-header reveal">
+      <div class="section-label">Career Journey</div>
+      <h2 class="section-title">Professional <em>Experience</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+        <div class="timeline-card">
+          <div class="timeline-meta">
+            <span class="timeline-period">Sept 2025 – Present</span>
+            <span class="timeline-current">● Current Role</span>
+          </div>
+          <div class="timeline-role">Aptitude Trainer</div>
+          <div class="timeline-company">QSpiders — Mysore, Karnataka</div>
+          <div class="timeline-location">📍 Mysore, Karnataka</div>
+          <ul class="timeline-list">
+            <li>Delivering advanced aptitude and placement readiness programs for IT aspirants, with focus on current recruitment trends</li>
+            <li>Conducting pattern-aligned mock tests precisely mapped to live assessment platforms of leading IT firms</li>
+            <li>Designing company-specific session plans to sharpen student performance and improve selection accuracy</li>
+            <li>Mentoring students on time management, accuracy optimization, and strategic elimination techniques</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"><div class="timeline-dot-inner" style="background:var(--coral)"></div></div>
+        <div class="timeline-card" style="border-color:rgba(255,111,97,0.15)">
+          <div class="timeline-meta">
+            <span class="timeline-period" style="color:var(--coral);background:rgba(255,111,97,0.1)">Sept 2022 – July 2025</span>
+            <span style="font-size:.7rem;color:var(--text-dim);font-family:'Fira Code',monospace">3 Years</span>
+          </div>
+          <div class="timeline-role">Aptitude &amp; Soft Skills Trainer</div>
+          <div class="timeline-company">Genplus Training &amp; Consulting Services Pvt. Ltd</div>
+          <div class="timeline-location">📍 Karnataka &amp; Tamil Nadu</div>
+          <ul class="timeline-list">
+            <li>Delivered training programs across <strong>20+ engineering and management institutions</strong> across South India</li>
+            <li>Conducted company-specific sessions for Infosys, Accenture, and Wipro — achieving a <strong>35% uplift</strong> in campus selection rates</li>
+            <li>Trained <strong>1,500+ students</strong> equipping them with structured test-taking strategies, speed-accuracy balance, and logical thinking frameworks</li>
+            <li>Developed customized, reusable training modules and mock test suites now adopted long-term by multiple institutions</li>
+            <li>Delivered soft skills & interview readiness programs covering communication, GD facilitation, resume writing, and mock interviews</li>
+            <li>Facilitated <strong>15+ workshops on memory techniques and cognitive productivity</strong> benefiting 800+ students</li>
+            <li>Collaborated closely with placement officers and TPOs to align training outcomes with institutional placement goals</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROJECTS / INITIATIVES ══════════ -->
+<section id="projects">
+  <div class="max-container">
+    <div class="section-header reveal">
+      <div class="section-label">Featured Initiatives</div>
+      <h2 class="section-title">Projects &amp; <em>Impact Stories</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon">🧪</div>
+          <div class="project-impact">↑ 35% Selection Boost</div>
+          <div class="project-title">Company-Specific Mock Test Suite</div>
+          <div class="project-desc">A comprehensive bank of 500+ pattern-based aptitude questions precisely aligned to Infosys InfyTQ, Accenture, and Wipro NLTH formats — giving students authentic exam simulation before the real drive.</div>
+        </div>
+        <div class="project-tech">
+          <span class="project-tag">Mock Test Design</span>
+          <span class="project-tag">Pattern Analysis</span>
+          <span class="project-tag">Question Banking</span>
+          <span class="project-tag">IT Recruitment</span>
+        </div>
+        <div class="project-footer">
+          <ul class="project-features">
+            <li>500+ pattern-based questions covering all major domains</li>
+            <li>Speed-math, pseudo-code, logical puzzles and SJTs included</li>
+            <li>Company-specific difficulty calibration for each firm's real test</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon">🧠</div>
+          <div class="project-impact">800+ Students Benefited</div>
+          <div class="project-title">Memory &amp; Productivity Workshop Series</div>
+          <div class="project-desc">A structured workshop curriculum combining mnemonic frameworks, Vedic math shortcuts, mind-mapping techniques, and attention-training exercises to help students absorb aptitude concepts faster and retain them longer.</div>
+        </div>
+        <div class="project-tech">
+          <span class="project-tag">Cognitive Techniques</span>
+          <span class="project-tag">Vedic Math</span>
+          <span class="project-tag">Mind Mapping</span>
+          <span class="project-tag">Workshop Facilitation</span>
+        </div>
+        <div class="project-footer">
+          <ul class="project-features">
+            <li>15+ sessions conducted across institutions in South India</li>
+            <li>Mnemonic, Vedic math, and attention-training bundled together</li>
+            <li>Transforms preparation anxiety into confident performance</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon">🎓</div>
+          <div class="project-impact">93% Positive Feedback</div>
+          <div class="project-title">Placement Readiness Program</div>
+          <div class="project-desc">A holistic, full-cycle placement preparation curriculum integrating quantitative aptitude, verbal ability, logical reasoning, GD facilitation, mock interviews, and resume coaching — building well-rounded professionals.</div>
+        </div>
+        <div class="project-tech">
+          <span class="project-tag">Curriculum Design</span>
+          <span class="project-tag">Soft Skills</span>
+          <span class="project-tag">GD &amp; PI Training</span>
+          <span class="project-tag">Holistic Mentoring</span>
+        </div>
+        <div class="project-footer">
+          <ul class="project-features">
+            <li>End-to-end from quant aptitude to final round HR prep</li>
+            <li>Outcome-driven: backward-mapped from real placement data</li>
+            <li>Adopted by multiple institutions as a standard curriculum</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-icon">📦</div>
+          <div class="project-impact">Multi-Institution Adoption</div>
+          <div class="project-title">Scalable Content Module Library</div>
+          <div class="project-desc">A modular, institution-agnostic training content library covering 12+ aptitude chapters, 8+ soft skills modules, and company-specific prep kits — designed for plug-and-play delivery ensuring quality at scale.</div>
+        </div>
+        <div class="project-tech">
+          <span class="project-tag">Instructional Design</span>
+          <span class="project-tag">Content Strategy</span>
+          <span class="project-tag">Scalable Delivery</span>
+          <span class="project-tag">Training Architecture</span>
+        </div>
+        <div class="project-footer">
+          <ul class="project-features">
+            <li>12+ aptitude chapters + 8+ soft skills modules built</li>
+            <li>Reusable by any trainer — ensures consistent quality</li>
+            <li>Continuously updated to reflect live recruitment patterns</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ACHIEVEMENTS ══════════ -->
+<section id="achievements">
+  <div class="max-container">
+    <div class="section-header reveal">
+      <div class="section-label">Measurable Impact</div>
+      <h2 class="section-title">Key <em>Achievements</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="achievements-grid">
+      <div class="achievement-card reveal">
+        <div class="ach-icon">🎓</div>
+        <div class="ach-val" data-target="1500">0</div>
+        <div class="ach-label">Students Trained<br/>across South India</div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="ach-icon">🏛️</div>
+        <div class="ach-val" data-target="20">0</div>
+        <div class="ach-label">Institutions<br/>Covered</div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="ach-icon">📈</div>
+        <div class="ach-val" data-target="35">0</div>
+        <div class="ach-label">% Placement Rate<br/>Improvement</div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="ach-icon">🧠</div>
+        <div class="ach-val" data-target="15">0</div>
+        <div class="ach-label">Memory &amp; Productivity<br/>Workshops</div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="ach-icon">👥</div>
+        <div class="ach-val" data-target="800">0</div>
+        <div class="ach-label">Workshop<br/>Beneficiaries</div>
+      </div>
+      <div class="achievement-card reveal">
+        <div class="ach-icon">⭐</div>
+        <div class="ach-val" data-target="93">0</div>
+        <div class="ach-label">% Positive<br/>Feedback Rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ EDUCATION ══════════ -->
+<section id="education">
+  <div class="max-container">
+    <div class="section-header reveal">
+      <div class="section-label">Academic Foundation</div>
+      <h2 class="section-title">Education &amp; <em>Background</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-badge" style="background:rgba(108,99,255,0.1);border:1px solid rgba(108,99,255,0.25);color:var(--violet)">🎓 Postgraduate</div>
+        <div class="edu-title">M.Sc. Mathematics</div>
+        <div class="edu-institution">University of Mysore</div>
+        <div class="edu-year">2020 – 2022</div>
+        <p style="margin-top:12px;font-size:.83rem;color:var(--text-muted);line-height:1.7">Deep foundation in analytical thinking, problem-solving, and mathematical reasoning — the academic bedrock of her aptitude training methodology.</p>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-badge" style="background:rgba(255,111,97,0.1);border:1px solid rgba(255,111,97,0.2);color:var(--coral)">📚 Undergraduate</div>
+        <div class="edu-title">B.Sc. Mathematics</div>
+        <div class="edu-institution">University of Mysore</div>
+        <div class="edu-year">2017 – 2020</div>
+        <p style="margin-top:12px;font-size:.83rem;color:var(--text-muted);line-height:1.7">Core mathematical studies building expertise in number theory, calculus, statistics, and abstract reasoning that underpins all aptitude instruction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CERTIFICATIONS ══════════ -->
+<section id="certifications">
+  <div class="max-container">
+    <div class="section-header reveal">
+      <div class="section-label">Credentials</div>
+      <h2 class="section-title">Certifications &amp; <em>Credentials</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card reveal">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-title">Advanced Aptitude Instruction</div>
+          <div class="cert-issuer">Professional Certification</div>
+          <div class="cert-type">Aptitude Pedagogy · Advanced</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🎖️</div>
+        <div>
+          <div class="cert-title">Soft Skills Facilitator</div>
+          <div class="cert-issuer">Professional Certification</div>
+          <div class="cert-type">Communication & Soft Skills</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">📜</div>
+        <div>
+          <div class="cert-title">Reasoning &amp; Analytics</div>
+          <div class="cert-issuer">NPTEL</div>
+          <div class="cert-type">Reasoning & Problem Solving · Course Completion</div>
+        </div>
+      </div>
+      <div class="cert-card reveal">
+        <div class="cert-icon">🧩</div>
+        <div>
+          <div class="cert-title">Memory &amp; Cognitive Productivity</div>
+          <div class="cert-issuer">Workshop Facilitation Certification</div>
+          <div class="cert-type">Cognitive Techniques · Facilitator</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PROFESSIONAL HIGHLIGHTS ══════════ -->
+<section id="highlights">
+  <div class="max-container">
+    <div class="section-header reveal">
+      <div class="section-label">What They Say</div>
+      <h2 class="section-title">Professional <em>Highlights</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="highlights-row">
+      <div class="highlight-card reveal">
+        <p class="highlight-text">Rakshitha's company-specific aptitude training was a game-changer for our students. The mock tests she designed closely mirrored the actual Infosys InfyTQ pattern — the improvement in selection rates was immediate and measurable.</p>
+        <div class="highlight-author">
+          <div class="author-avatar">TP</div>
+          <div>
+            <div class="author-name">Training & Placement Officer</div>
+            <div class="author-role">Engineering College, Karnataka</div>
+          </div>
+        </div>
+      </div>
+      <div class="highlight-card reveal">
+        <p class="highlight-text">The memory technique workshops were unlike anything we'd experienced. Rakshitha has an exceptional ability to make complex reasoning accessible — students who were struggling started clearing aptitude rounds with ease.</p>
+        <div class="highlight-author">
+          <div class="author-avatar">HO</div>
+          <div>
+            <div class="author-name">Head of Academics</div>
+            <div class="author-role">Management Institute, Tamil Nadu</div>
+          </div>
+        </div>
+      </div>
+      <div class="highlight-card reveal">
+        <p class="highlight-text">In the 3 years I worked alongside Rakshitha at Genplus, I witnessed her transform anxious students into confident placement-ready professionals. Her pedagogical clarity and student empathy are truly exceptional.</p>
+        <div class="highlight-author">
+          <div class="author-avatar">SC</div>
+          <div>
+            <div class="author-name">Senior Training Coordinator</div>
+            <div class="author-role">Genplus Training & Consulting</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:48px;background:var(--glass);border:1px solid var(--glass-border);border-radius:var(--radius);padding:36px;max-width:900px;margin-left:auto;margin-right:auto" class="reveal">
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:24px;font-size:1.2rem">What I Bring to Every Engagement</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px">
+        <div style="padding:16px;background:var(--glass);border:1px solid var(--glass-border);border-radius:12px">
+          <div style="font-size:.8rem;font-weight:700;color:var(--violet);margin-bottom:6px">Pattern Intelligence</div>
+          <div style="font-size:.82rem;color:var(--text-muted);line-height:1.6">Deep familiarity with live recruitment test formats — training for what actually appears, not generic textbook problems</div>
+        </div>
+        <div style="padding:16px;background:var(--glass);border:1px solid var(--glass-border);border-radius:12px">
+          <div style="font-size:.8rem;font-weight:700;color:var(--coral);margin-bottom:6px">Pedagogical Clarity</div>
+          <div style="font-size:.82rem;color:var(--text-muted);line-height:1.6">Breaking down multi-step reasoning into repeatable, teachable step-by-step frameworks anyone can master</div>
+        </div>
+        <div style="padding:16px;background:var(--glass);border:1px solid var(--glass-border);border-radius:12px">
+          <div style="font-size:.8rem;font-weight:700;color:var(--mint);margin-bottom:6px">Student Psychology</div>
+          <div style="font-size:.82rem;color:var(--text-muted);line-height:1.6">Understanding test anxiety, attention fatigue, and confidence barriers — systematically addressing them in training</div>
+        </div>
+        <div style="padding:16px;background:var(--glass);border:1px solid var(--glass-border);border-radius:12px">
+          <div style="font-size:.8rem;font-weight:700;color:var(--amber);margin-bottom:6px">Outcome Orientation</div>
+          <div style="font-size:.82rem;color:var(--text-muted);line-height:1.6">Every program is backward-mapped from placement outcomes — measurable goals, not just content coverage</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section id="contact">
+  <div class="max-container">
+    <div class="section-header reveal" style="text-align:center;align-items:center">
+      <div class="section-label" style="justify-content:center">Get In Touch</div>
+      <h2 class="section-title">Let's Build Something <em>Together</em></h2>
+      <div class="section-divider" style="margin:12px auto 0"></div>
+      <p class="section-desc" style="margin:16px auto 0;text-align:center">Open to training engagements, institutional tie-ups, content development partnerships, and placement consulting.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <div class="contact-item">
+          <div class="contact-icon">✉</div>
+          <div class="contact-detail">
+            <h4>Email</h4>
+            <a href="mailto:rakshithasathish99@gmail.com">rakshithasathish99@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div class="contact-detail">
+            <h4>Phone / WhatsApp</h4>
+            <a href="tel:+919141171666">+91 9141171666</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail">
+            <h4>Location</h4>
+            <span>Karnataka, India</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🤝</div>
+          <div class="contact-detail">
+            <h4>Open To</h4>
+            <span>Guest Lectures · EdTech · Corporate Training · Content Dev · Workbook Authoring</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input class="form-input" type="text" placeholder="Your full name" id="formName"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input class="form-input" type="email" placeholder="your@email.com" id="formEmail"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Organisation / Institution</label>
+            <input class="form-input" type="text" placeholder="Your college or company" id="formOrg"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Purpose</label>
+            <select class="form-input" id="formPurpose">
+              <option value="">Select engagement type...</option>
+              <option>Training Engagement</option>
+              <option>Institutional Tie-up</option>
+              <option>EdTech Partnership</option>
+              <option>Guest Lecture</option>
+              <option>Content Development</option>
+              <option>Corporate Training</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" rows="5" placeholder="Tell me about your training requirements, student count, preferred schedule, and any specific company you're preparing for..." id="formMessage"></textarea>
+          </div>
+          <button class="btn-primary" onclick="handleSubmit()" style="width:100%;justify-content:center;font-size:.9rem;padding:14px">
+            Send Message ✉
+          </button>
+          <div class="form-success" id="formSuccess">
+            ✅ Message sent! I'll get back to you within 24 hours.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="nav-logo">Rakshitha Sathish</span>
+      <p>Aptitude & Soft Skills Trainer | Placement Specialist | M.Sc. Mathematics. Transforming potential into placement success — one student at a time.</p>
+      <div class="social-row" style="margin-top:16px">
+        <a href="mailto:rakshithasathish99@gmail.com" class="social-btn" title="Email">✉</a>
+        <a href="tel:+919141171666" class="social-btn" title="WhatsApp">📱</a>
+        <a href="#" class="social-btn" title="LinkedIn">in</a>
+        <a href="#" class="social-btn" title="Portfolio">🌐</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul class="footer-links">
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Initiatives</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Engage</h4>
+      <ul class="footer-links">
+        <li><a href="#contact">Training Engagement</a></li>
+        <li><a href="#contact">Institutional Tie-up</a></li>
+        <li><a href="#contact">EdTech Partnership</a></li>
+        <li><a href="#contact">Guest Lecture</a></li>
+        <li><a href="#contact">Content Development</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 Rakshitha Sathish · Aptitude & Soft Skills Trainer · Karnataka, India</div>
+    <div style="color:var(--violet);font-size:.75rem">Made with ❤ for Student Success</div>
+  </div>
+</footer>
+
+<!-- ══════════ JAVASCRIPT ══════════ -->
+<script>
+// ── THEME ──
+const html = document.documentElement;
+const saved = localStorage.getItem('theme');
+const sys = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+html.setAttribute('data-theme', saved || sys);
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  localStorage.setItem('theme', next);
+});
+
+// ── LOADER ──
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loader').classList.add('hidden'), 1600);
+});
+
+// ── CURSOR ──
+const cur = document.getElementById('cursor');
+const curF = document.getElementById('cursorFollower');
+let mx=0,my=0,fx=0,fy=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+(function animCursor(){
+  if(cur){cur.style.left=mx+'px';cur.style.top=my+'px';}
+  fx+=(mx-fx)*0.12; fy+=(my-fy)*0.12;
+  if(curF){curF.style.left=fx+'px';curF.style.top=fy+'px';}
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a,button,.project-card,.timeline-card,.skill-category').forEach(el => {
+  el.addEventListener('mouseenter', () => { if(cur) cur.style.transform='scale(2.5)'; });
+  el.addEventListener('mouseleave', () => { if(cur) cur.style.transform='scale(1)'; });
+});
+
+// ── HAMBURGER ──
+document.getElementById('hamburger').addEventListener('click', function(){
+  document.getElementById('mobileNav').classList.toggle('open');
+});
+document.querySelectorAll('#mobileNav a').forEach(a => a.addEventListener('click', () => {
+  document.getElementById('mobileNav').classList.remove('open');
+}));
+
+// ── BACK TO TOP ──
+const btt = document.getElementById('btt');
+window.addEventListener('scroll', () => {
+  btt.classList.toggle('visible', window.scrollY > 400);
+});
+btt.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => observer.observe(el));
+
+// ── SKILL BARS ──
+const skillObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+    }
+  });
+}, {threshold:0.3});
+document.querySelectorAll('.skill-category').forEach(c => skillObs.observe(c));
+
+// ── COUNTERS ──
+function animateCounter(el, target, suffix=''){
+  const duration = 2000;
+  const step = target / (duration / 16);
+  let current = 0;
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = Math.floor(current).toLocaleString() + suffix;
+    if(current >= target) clearInterval(timer);
+  }, 16);
+}
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.querySelectorAll('[data-target]').forEach(el => {
+        animateCounter(el, parseInt(el.dataset.target), el.closest('.achievement-card') ? '+' : '+');
+      });
+      counterObs.unobserve(e.target);
+    }
+  });
+}, {threshold:0.3});
+document.querySelectorAll('#hero, #achievements').forEach(s => counterObs.observe(s));
+
+// ── TYPING EFFECT ──
+const roles = [
+  'Aptitude & Reasoning Trainer',
+  'Soft Skills & Interview Coach',
+  'Placement Readiness Specialist',
+  'M.Sc. Mathematics Graduate',
+  'Cognitive Productivity Facilitator'
+];
+let rIdx=0, cIdx=0, deleting=false;
+const typedEl = document.getElementById('typedText');
+function type(){
+  const role = roles[rIdx];
+  if(!deleting){
+    typedEl.textContent = role.slice(0, cIdx+1);
+    cIdx++;
+    if(cIdx === role.length){ deleting=true; setTimeout(type, 1800); return; }
+  } else {
+    typedEl.textContent = role.slice(0, cIdx-1);
+    cIdx--;
+    if(cIdx === 0){ deleting=false; rIdx=(rIdx+1)%roles.length; }
+  }
+  setTimeout(type, deleting ? 45 : 80);
+}
+setTimeout(type, 800);
+
+// ── PARTICLES ──
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [], W, H;
+function resize(){ W=canvas.width=innerWidth; H=canvas.height=innerHeight; }
+resize(); window.addEventListener('resize', resize);
+for(let i=0;i<55;i++) particles.push({
+  x:Math.random()*window.innerWidth,
+  y:Math.random()*window.innerHeight,
+  r:Math.random()*1.8+0.4,
+  vx:(Math.random()-.5)*0.3,
+  vy:(Math.random()-.5)*0.3,
+  a:Math.random()*0.5+0.1
+});
+function drawParticles(){
+  ctx.clearRect(0,0,W,H);
+  const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+  particles.forEach(p => {
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0)p.x=W; if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle = isDark ? `rgba(108,99,255,${p.a})` : `rgba(108,99,255,${p.a*0.4})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ── CONTACT FORM ──
+function handleSubmit(){
+  const name = document.getElementById('formName').value.trim();
+  const email = document.getElementById('formEmail').value.trim();
+  const msg = document.getElementById('formMessage').value.trim();
+  if(!name || !email || !msg){ alert('Please fill in your name, email, and message.'); return; }
+  document.getElementById('formSuccess').style.display = 'block';
+  document.getElementById('contactForm').style.opacity = '0.5';
+  document.getElementById('contactForm').style.pointerEvents = 'none';
+}
+
+// ── NAV ACTIVE LINK ──
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let curr = '';
+  sections.forEach(s => {
+    if(window.scrollY >= s.offsetTop - 100) curr = s.id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#'+curr ? 'var(--violet)' : '';
+  });
+});
+
+// ── HERO STAT SUFFIX FIX ──
+// Hero stats use data-target without '+', so fix their display
+document.querySelectorAll('.hero-stats .stat-num[data-target]').forEach(el => {
+  const t = parseInt(el.dataset.target);
+  const counterObs2 = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        let c=0, step=t/(2000/16);
+        const timer=setInterval(()=>{
+          c=Math.min(c+step,t);
+          el.textContent=Math.floor(c).toLocaleString()+(t>=100?'+':'%');
+          if(c>=t)clearInterval(timer);
+        },16);
+        counterObs2.unobserve(e.target);
+      }
+    });
+  },{threshold:0.5});
+  counterObs2.observe(el);
+});
+</script>
+</body>
+</html>
